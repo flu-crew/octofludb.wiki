@@ -4,6 +4,18 @@
 
 `octofludb` is designed to automatically retrieve and clean all data needed for routine IVA work and then to make it readily accessible.
 
+`octofludb` is based on a triplestore graph database that is queriable via SPARQL. I chose this database rather than a relational database (e.g., SQL) for several reasons:
+ 
+ * New tables of data linking strains or segments to new metadata may be easily added without modifying a schema.
+
+ * Complex nested data, such as the data from GenBank, can be trivially loaded.
+
+ * Data can be modularly parsed into triples.
+
+ * SPARQL queries are simpler than SQL queries, no table joins are required.
+
+ * SPARQL databases support the inference of new data based on simple ontologies.
+
 I will introduce `octofludb` with a series of four sets of examples:
 
  * how to pull data from an up-to-date database.
@@ -83,6 +95,59 @@ https://flu-crew.org/term/strain_name
 https://flu-crew.org/term/submission_date
 https://flu-crew.org/term/subtype
 https://flu-crew.org/term/tag
+```
+
+This same approach can be used to find properties linking from segment nodes:
+
+```sparql
+PREFIX f: <https://flu-crew.org/term/>
+
+SELECT DISTINCT
+    ?p  
+WHERE {
+    ?s f:host "swine" .
+    ?s f:has_segment ?g .
+    ?g ?p ?o .
+}   
+LIMIT 100
+```
+
+This returns:
+
+```
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+http://www.w3.org/2002/07/owl#sameAs
+https://flu-crew.org/term/accession_version
+https://flu-crew.org/term/ca1_motif
+https://flu-crew.org/term/ca2_motif
+https://flu-crew.org/term/cb_motif
+https://flu-crew.org/term/chksum
+https://flu-crew.org/term/clade
+https://flu-crew.org/term/create_date
+https://flu-crew.org/term/definition
+https://flu-crew.org/term/division
+https://flu-crew.org/term/dnaseq
+https://flu-crew.org/term/epi_id
+https://flu-crew.org/term/genbank_id
+https://flu-crew.org/term/gisaid_subtype
+https://flu-crew.org/term/gl_clade
+https://flu-crew.org/term/h3_motif
+https://flu-crew.org/term/has_feature
+https://flu-crew.org/term/isolate_id
+https://flu-crew.org/term/lineage
+https://flu-crew.org/term/locus
+https://flu-crew.org/term/moltype
+https://flu-crew.org/term/organism
+https://flu-crew.org/term/sa_motif
+https://flu-crew.org/term/sb_motif
+https://flu-crew.org/term/segment_name
+https://flu-crew.org/term/segment_subtype
+https://flu-crew.org/term/seqid
+https://flu-crew.org/term/source
+https://flu-crew.org/term/strandedness
+https://flu-crew.org/term/taxonomy
+https://flu-crew.org/term/topology
+https://flu-crew.org/term/update_date
 ```
 
 ## Routine reports
