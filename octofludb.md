@@ -150,6 +150,50 @@ https://flu-crew.org/term/topology
 https://flu-crew.org/term/update_date
 ```
 
+We can also pull out features, this is all information drawn directly from the GenBank feature tables.
+
+```sparql
+PREFIX f: <https://flu-crew.org/term/>
+
+SELECT DISTINCT
+    ?p
+WHERE {
+    ?s f:host "swine" .
+    ?s f:barcode ?barcode .
+    FILTER REGEX(?barcode, "123") . # just to speed things up
+    ?s f:has_segment ?g .
+    ?g f:has_feature ?f .
+    ?f ?p ?o .
+}
+LIMIT 100
+```
+
+```
+$ octofludb query 10x.rq
+http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+https://flu-crew.org/term/chksum
+https://flu-crew.org/term/clone
+https://flu-crew.org/term/codon_start
+https://flu-crew.org/term/db_xref
+https://flu-crew.org/term/function
+https://flu-crew.org/term/gene
+https://flu-crew.org/term/gene_synonym
+https://flu-crew.org/term/isolate
+https://flu-crew.org/term/isolation_source
+https://flu-crew.org/term/location
+https://flu-crew.org/term/mol_type
+https://flu-crew.org/term/name
+https://flu-crew.org/term/note
+https://flu-crew.org/term/organism
+https://flu-crew.org/term/peptide
+https://flu-crew.org/term/product
+https://flu-crew.org/term/proseq
+https://flu-crew.org/term/protein_id
+https://flu-crew.org/term/segment
+https://flu-crew.org/term/serotype
+https://flu-crew.org/term/transl_table
+```
+
 ## Routine reports
 
 `octofludb report masterlist` returns a table containing all surveillance data. It is exactly the table that is used by `octoflushow` and is the initial input to the quarterly reports.
