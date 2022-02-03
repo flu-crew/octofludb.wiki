@@ -20,6 +20,6 @@ Welcome to the octofludb wiki!
 
 `octofludb` is a command line Python utility. Its functionality is broken into many subcommands. Overal usage help and descriptions of each subcommand may be accessed with `octofludb -h`. Further usage information may be accessed for each subcommand by appending the subcommand name and `-h`, for example, `octofludb query -h`.
 
-Extended examples can be found (here)[Examples]
+Extended examples can be found on the [[Examples]] page.
 
 ## Installation
