@@ -47,6 +47,10 @@ How do we know what links are available? See the [[Exploring links]] page.
 
 ## Routine updates and custom data
 
+`octofludb pull` is the base command for updating the database. It may take most of a day to run the first time, since it must pull all flu data from genbank and classify all the swine data with octoFLU. However, subsequent runs are much faster.
+
+I usually update the database once a month just before handling WGS selections. The command I use is, `octofludb pull --nmonths=2`. The command pulls the last two months of data from Genbank (more than necessary, but more doesn't hurt). It will also run octoFLU to classify all unclassified swine strains, find antigenic motifs, fill in missing subtype data, etc. It may be a good idea to clear the last two months of cached genbank data before running `octofludb pull`. This may be done by deleting the two most recent `$OCTOFLUDB_HOME/build/.gb_YEAR-MONTH.ttl` files.
+
 ## Routine reports
 
 `octofludb report masterlist` returns a table containing all surveillance data. It is exactly the table that is used by `octoflushow` and is the initial input to the quarterly reports.
