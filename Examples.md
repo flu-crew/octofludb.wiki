@@ -1,6 +1,6 @@
 I will introduce `octofludb` with a series of four sets of examples:
 
- * how to pull data from an up-to-date database.
+ * how to write queries to access data in an up-to-date database.
 
  * how to update the database and load custom data.
 
@@ -8,7 +8,7 @@ I will introduce `octofludb` with a series of four sets of examples:
 
  * what can go wrong, how to diagnose problems, and how to fix them.
 
-## Pulling data from an up-to-date database
+## Writing queries
 
 I will introduce a series of progressively more complicated queries and explain how they work and the expected output.
 
@@ -43,7 +43,7 @@ A/swine/Denmark/18-13002-80_HA/2018     2018-09-20
 
 How do we know what links are available? These can be queried.
 
-## Routine updates and costum data
+## Routine updates and custom data
 
 ## Routine reports
 
