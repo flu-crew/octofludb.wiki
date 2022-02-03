@@ -43,7 +43,7 @@ A/swine/Denmark/18-13002-80_HA/2018     2018-09-20
 
 How do we know what links are available? See the [[Exploring links]] page.
 
-![schema](/images/octofludb.png)
+[[/images/octofludb.png]]
 
 ## Routine updates and custom data
 
