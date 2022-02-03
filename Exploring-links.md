@@ -1,0 +1,1 @@
+This page shows how to find the links that are available from any given node type.
