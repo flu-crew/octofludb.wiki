@@ -15,3 +15,9 @@ Welcome to the octofludb wiki!
  * SPARQL queries are simpler than SQL queries, no table joins are required.
 
  * SPARQL databases support the inference of new data based on simple ontologies.
+
+## Usage and help
+
+`octofludb` is a command line Python utility. Its functionality is broken into many subcommands. Overal usage help and descriptions of each subcommand may be accessed with `octofludb -h`. Further usage information may be accessed for each subcommand by appending the subcommand name and `-h`, for example, `octofludb query -h`.
+
+## Installation
