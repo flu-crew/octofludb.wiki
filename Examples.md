@@ -43,7 +43,7 @@ A/swine/Denmark/18-13002-80_HA/2018     2018-09-20
 
 How do we know what links are available? See the [[Exploring links]] page.
 
-<div style="width: 640px; height: 1024px; margin: 10px; position: relative;"><iframe allowfullscreen frameborder="0" style="width:640px; height:1024px" src="https://lucid.app/documents/embeddedchart/6485a976-248a-4d92-ac83-0590e66cde9a" id="VRdQUgok-Lm-"></iframe></div>
+[[images/octofludb.pdf]]
 
 ## Routine updates and custom data
 
