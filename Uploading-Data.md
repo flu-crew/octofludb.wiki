@@ -116,3 +116,54 @@ A/swine/Kansas/A02248188/2021   1B.2.2.2
 A/swine/Minnesota/A02248193/2021        1B.2.1
 A/swine/North_Carolina/A02248187/2021   1A.3.3.3
 ```
+
+What if you upload data and then later want to remove it? Here you must be careful. Since the uploaded data include connections that already existed, you cannot reverse the upload by simply deleting all edges represented in the turtle file. Doing so would have a net result of deleting old edges. The link from segment id (e.g., `fig:ok384168`) to genbank id (`OK384168`) would be lost from the database.
+
+Deleting data requires a carefully constructed DELETE statement.
+
+Before deleting anything, it is usually good to run a SELECT statement to see what exactly is being deleted:
+
+```sparql
+PREFIX f: <https://flu-crew.org/term/>
+
+SELECT
+  ?gid
+  ?coolness
+WHERE {
+  ?gid f:coolness ?coolness .
+}
+```
+
+This returns:
+
+```
+https://flu-crew.org/id/ol331238        boring
+https://flu-crew.org/id/ol468248        awesome
+https://flu-crew.org/id/ol331064        awesome
+https://flu-crew.org/id/ok625341        boring
+https://flu-crew.org/id/ok384170        awesome
+https://flu-crew.org/id/ok384168        boring
+https://flu-crew.org/id/ok384186        awesome
+https://flu-crew.org/id/ok384281        boring
+https://flu-crew.org/id/ok625361        boring
+https://flu-crew.org/id/ok384184        awesome
+```
+
+Looks right, so next we rephrase that query to delete instead of select:
+
+```sparql
+PREFIX f: <https://flu-crew.org/term/>
+
+DELETE {
+  ?gid f:coolness ?coolness .
+}
+WHERE {
+  ?gid f:coolness ?coolness .
+}
+```
+
+Also, this is not a query, it is an update, so we use the `octofludb update` command.
+
+After running this command, you can rerun the query, and nothing should be returned.
+
+This is a simple case. Uploading custom data can get pretty messy. Just think carefully about how you will remove the data and check for conflicts between columns in the table and pre-existing relations in the database. And remember to inspect the `*.ttl` files before uploading them.
