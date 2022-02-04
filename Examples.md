@@ -123,18 +123,34 @@ WHERE {
 LIMIT 10
 ```
 
+A more advanced usage of subproperties and the `owl:TransitiveProperty` type is shown below:
 
-**transitive**
+```sparql
+PREFIX f: <https://flu-crew.org/term/>
+PREFIX world: <https://flu-crew.org/geo/country/>
 
-Example with LocatedIn
+SELECT DISTINCT
+    ?strain
+    ?country_code
+    ?country_name
+WHERE {
+    ?sid f:strain_name ?strain .
+    ?sid f:country ?country .
+    ?sid f:locatedIn world:EasternAfrica .
+    ?country f:name ?country_name .
+    ?country f:code ?country_code .
+}
+```
 
-**fasta pulls**
+This pulls all strains that are from African countries. Note that the raw data never says the particular strains are from Eastern Africa, rather we have only the country names. The `geography.ttl` file stored in the `octofludb` package (`/octofludb/data/geography.ttl`) assigns the `world:locatedIn` relationship between each country and its region. For example, Uganda is located in Eastern Africa and Eastern African is located in Africa and Africa is located on Earth. Adding county or city level data would only require mapping the country or city to the nearest level up in the geography hierarchy.
 
 **aggregates**
 
 **filter**
 
 **regex**
+
+**fasta**
 
 ## Routine updates and custom data
 
