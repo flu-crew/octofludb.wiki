@@ -45,6 +45,45 @@ How do we know what links are available? See the [[Exploring links]] page.
 
 [[/images/octofludb.png]]
 
+SPARQL queries do not have the table join operations that are so common in relational databases. Instead, data is accessed by specifying links between nodes.
+
+```sparql
+PREFIX f: <https://flu-crew.org/term/>
+
+SELECT DISTINCT
+    ?strain
+    ?gl_clade
+    ?date
+WHERE {
+    # only strain nodes have a "host" edge, that is, the domain of host is strain
+    ?sid f:host "swine" .
+    ?sid f:strain_name ?strain .
+    ?sid f:date ?date .
+
+    # link from strain node to segment node
+    ?sid f:has_segment ?gid .
+
+    # get the global clade
+    ?gid f:gl_clade ?gl_clade .
+}
+LIMIT 10
+```
+
+This returns:
+
+```
+A/swine/Indiana/A01812319/2021  1A.1.1  2021-12-04
+A/swine/Iowa/A02246903/2021     3.2010.1        2021-12-14
+A/swine/Iowa/A02246905/2021     1A.3.3.3        2021-12-21
+A/swine/Iowa/A02246996/2021     1A.3.3.3        2021-11-18
+A/swine/Iowa/A02248046/2021     3.1990.4.1      2021-12-01
+A/swine/Kansas/A02246904/2021   1A.1.1  2021-12-22
+A/swine/Kansas/A02246997/2021   1A.1.1  2021-11-17
+A/swine/Michigan/A02246908/2021 3.1990.4.1      2021-12-30
+A/swine/Minnesota/A02246901/2021        1B.2.1  2021-12-07
+A/swine/Minnesota/A02246902/2021        3.2010.1        2021-12-15
+```
+
 ## Routine updates and custom data
 
 `octofludb pull` is the base command for updating the database. It may take most of a day to run the first time, since it must pull all flu data from genbank and classify all the swine data with octoFLU. However, subsequent runs are much faster.
