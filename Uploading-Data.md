@@ -117,6 +117,8 @@ A/swine/Minnesota/A02248193/2021        1B.2.1
 A/swine/North_Carolina/A02248187/2021   1A.3.3.3
 ```
 
+## Deleting data
+
 What if you upload data and then later want to remove it? Here you must be careful. Since the uploaded data include connections that already existed, you cannot reverse the upload by simply deleting all edges represented in the turtle file. Doing so would have a net result of deleting old edges. The link from segment id (e.g., `fig:ok384168`) to genbank id (`OK384168`) would be lost from the database.
 
 Deleting data requires a carefully constructed DELETE statement.
