@@ -86,7 +86,7 @@ If you look at the [[Schema]] diagram, you can find that the properties `genbank
 
 The sub-property relationship is specified with the rdfs:subPropertyOf link between the two properties. The meaning of the relationship can be described as follows:
 
-If p relates A to B, and if p is a subPropertyOf q, then q also relates A to B. This may be written as a logical rule:
+If p relates A to B, and if p is a subPropertyOf q, then q also relates A to B. This may be written as a logical rule (where premises are above the line and the conclusions are under the line):
 
 ```
  ?A ?p ?B
