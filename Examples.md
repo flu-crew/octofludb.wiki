@@ -111,10 +111,9 @@ PREFIX f: <https://flu-crew.org/term/>
 
 SELECT DISTINCT
     ?strain
-    ?seqid
+    ?seqid  # either genbank OR epiflu ids
     ?date
 WHERE {
-    # only strain nodes have a "host" edge, that is, the domain of host is strain
     ?sid f:host "swine" .
     ?sid f:strain_name ?strain .
     ?sid f:date ?date .
