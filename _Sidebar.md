@@ -9,3 +9,5 @@
  * [[Uploading Data]]
 
  * [[Troubleshooting]]
+
+ * [[Practice Problems]]
