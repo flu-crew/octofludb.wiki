@@ -82,9 +82,48 @@ A/swine/Minnesota/A02246901/2021        1B.2.1  2021-12-07
 A/swine/Minnesota/A02246902/2021        3.2010.1        2021-12-15
 ```
 
-**subproperties**
+If you look at the [[Schema]] diagram, you can find that the properties `genbank_id` and `epi_id` are both sub-properties of `seqid`. Similarly `collection_date` is a sub-property of `date`. Also, both `country` and `state` are sub-properties of `LocatedIn`.
 
-Example with seqid, genbank_id and epi_id
+The sub-property relationship is specified with the rdfs:subPropertyOf link between the two properties. The meaning of the relationship can be described as follows:
+
+If p relates A to B, and if p is a subPropertyOf q, then q also relates A to B. This may be written as a logical rule:
+
+```
+ ?A ?p ?B
+ ?p rdfs:subPropertyOf ?q
+ ----------------------
+ ?A ?q ?B
+```
+
+Substituting in concrete values, we can say:
+
+```
+ strain_A f:genbank_id "OM123456"
+ f:genbank_id rdfs:subPropertyOf f:seqid
+ ----------------------------------------
+ strain_A f:seqid "OM123456"
+```
+
+Since both genbank and epiflu ids are sub-properties of `seqid`, then we can simply query for the seqid edge and get both. This allows us to search against both genbank and gisaid data at the same time.
+
+```sparql
+PREFIX f: <https://flu-crew.org/term/>
+
+SELECT DISTINCT
+    ?strain
+    ?seqid
+    ?date
+WHERE {
+    # only strain nodes have a "host" edge, that is, the domain of host is strain
+    ?sid f:host "swine" .
+    ?sid f:strain_name ?strain .
+    ?sid f:date ?date .
+    ?sid f:has_segment ?gid .
+    ?gid f:seqid ?seqid .
+}
+LIMIT 10
+```
+
 
 **transitive**
 
