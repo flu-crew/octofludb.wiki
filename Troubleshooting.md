@@ -1,0 +1,1 @@
+All data that is uploaded to the database is stored in the `$OCTOFLUDB_HOME/build` folder as a `*.ttl` file. You can grep these files to see where specific info came from. This is a poor substitute for real provenance handling, but I leave the implementation of that as an exercise for the reader.
