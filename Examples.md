@@ -43,8 +43,6 @@ A/swine/Denmark/18-13002-80_HA/2018     2018-09-20
 
 How do we know what links are available? See the [[Exploring links]] page.
 
-[[/images/octofludb.png]]
-
 SPARQL queries do not have the table join operations that are so common in relational databases. Instead, data is accessed by specifying links between nodes.
 
 ```sparql
