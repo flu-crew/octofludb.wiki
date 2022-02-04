@@ -14,7 +14,14 @@ WHERE {
 LIMIT 10
 ```
 
+The PREFIX line defines an abbreviation, `f`, for the long URI `https://flu-crew.org/term/`. While the URI looks like a web link, it does not need to point to a real web page (although it may, and that is a good place to put documentation). Every edge type defined specifically for OctofluDB has this prefix.
+
+The SELECT term is followed by a list of all the columns we want in the output table.
+
+The WHERE clause describes a pattern over a graph. Each triple, such as `?sid f:host "swine"` describes an edge. The `?` indicate a variable. So `?sid f:host "swine"` matches every "f:host" link from some node `?sid` to the literal "swine" string. A row is returned for every unique set of variables in the SELECT clause.
+
 This SPARQL query can be run as follows:
+
 ```
 $ octofludb query 101.rq
 A/pigeon/Hubei/S265/2017        2017-11-06
