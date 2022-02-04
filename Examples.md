@@ -144,13 +144,98 @@ WHERE {
 
 This pulls all strains that are from African countries. Note that the raw data never says the particular strains are from Eastern Africa, rather we have only the country names. The `geography.ttl` file stored in the `octofludb` package (`/octofludb/data/geography.ttl`) assigns the `world:locatedIn` relationship between each country and its region. For example, Uganda is located in Eastern Africa and Eastern African is located in Africa and Africa is located on Earth. Adding county or city level data would only require mapping the country or city to the nearest level up in the geography hierarchy.
 
-**aggregates**
+Next I will walk through a big example
 
-**filter**
+```sparql
+PREFIX onto: <http://www.ontotext.com/>
+PREFIX f: <https://flu-crew.org/term/>
 
-**regex**
+SELECT DISTINCT
+  (GROUP_CONCAT(DISTINCT ?seqid; separator="+") as ?seqids)
+  ?strain
+  # The subtypes should only be different if the samples are mixed
+  (GROUP_CONCAT(DISTINCT ?subtype; separator="+") as ?subtypes)
+  # These host and country shouldn't differ between samples, but stranger things happen
+  (GROUP_CONCAT(DISTINCT ?host; separator="+") as ?hosts)
+  (GROUP_CONCAT(DISTINCT ?country; separator="+") as ?countrys)
+  # The clades should also only differ in mixed samples
+  (GROUP_CONCAT(DISTINCT ?clade; separator="+") as ?clades)
+  (GROUP_CONCAT(DISTINCT ?wgs; separator="+") as ?wgss)
+  # This is the collection date, not the deposit date, so the earliest sequence
+  # is the relevant one. Later dates may appear if the original sample is
+  # resequenced.
+  (MIN (?date) as ?earliest_date)
+  ?seq
+FROM onto:disable-sameAs
+WHERE {
+  ?sid f:strain_name ?strain .
+  ?sid f:host ?host .
+  # The country code is the ISO standard 3-letter code
+  ?sid f:country/f:code ?country .
+  ?sid f:date ?date .
+  ?sid f:subtype ?subtype .
 
-**fasta**
+  FILTER(?host = "swine") .
+
+  # Get the date the sequence was deposited. Genbank and GISAID store the data
+  # in different fields, so take the union of the two.
+  {
+    ?gid f:create_date ?subdate .
+  } UNION {
+    ?sid f:submission_date ?subdate .
+  }
+
+  FILTER(
+    # keep data in the 6 month range
+    # The last offlu season ended in 2021-07-01, so that is where the new range starts
+    (?subdate > "2021-07-01"^^xsd:date && ?subdate < "2021-12-15"^^xsd:date)
+  ) .
+
+  ?sid f:has_segment ?gid .
+  ?gid f:segment_name "HA" .
+  # Get the global clade (e.g, H3.1990.1 or 1A.1.1) as determined by octoFLU
+  OPTIONAL { ?gid f:gl_clade ?clade . }
+  ?gid f:seqid ?seqid .
+  ?gid f:dnaseq ?seq .
+
+  OPTIONAL {
+    ?sid f:has_segment ?pb2 .
+    ?pb2 f:segment_name "PB2" .
+
+    ?sid f:has_segment ?pb1 .
+    ?pb1 f:segment_name "PB1" .
+
+    ?sid f:has_segment ?pa .
+    ?pa f:segment_name "PA" .
+
+    ?sid f:has_segment ?np .
+    ?np f:segment_name "NP" .
+
+    ?sid f:has_segment ?m .
+    ?m f:segment_name "M" .
+
+    ?sid f:has_segment ?ns .
+    ?ns f:segment_name "NS" .
+  }
+
+  BIND (IF(BOUND(?pb2) && BOUND($pb1) && BOUND(?pa) && BOUND(?np) && BOUND(?m) && BOUND(?ns), "WGS", "") AS ?wgs)
+}
+GROUP BY ?strain ?seq
+```
+
+There is a lot to unwrap here. First, the final column returned is DNA sequence. `octofludb` a special option, `--fasta`, for taking the final column and interpreting it as sequence in a FASTA file:
+
+```
+$ octofludb query --fasta 106.rq | smof clean -t n -drux | head
+>OL672708|A/swine/Indiana/A01812318/2021|H1N1|swine|USA|1A.3.3.3||2021-10-20
+CTAGTTCGAACAATGGGACGTGTTACCCAGGAGATTTCATCAATTATGAAGAGCTAAGAGAACAGTTAAGCTCAGTGTCT
+TCATTTGAAAAATTTGAGATATTCCCCAAGACTAGTTCATGGCCCAAACATGAAACAAACAAAGGTGTAACGGCAGCATG
+CCCACATGCTGGGAAAAACAGCTTCTACAAAAATTTAATATGGCTGGTCAAAAAGGAGAATTCATATCCAAAGATCAACA
+TATCCTACACTAACAATAAAGGGAAGGAAGTTCTTGTGCTATGGGCCATTCACCATCCACCTACCAGCACCGATCAACAA
+AGTCTCTACCAAAATGCAAATTCCTATGTTTTTGTGGGGTCACCAAAATACAGCAGGAAGTTCGAGCCAGAAATAGCAAC
+```
+
+I used `smof` here to clean up the FASTA file.
 
 ## Routine updates and custom data
 
