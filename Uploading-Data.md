@@ -107,4 +107,12 @@ WHERE {
 }
 ```
 
-Note that the genbank ids are linked into the rest of the octofludb data as expected.
+Running this query with `octofludb query` returns just the awesome sequences linked to their global clades:
+
+```
+A/swine/Jiangsu/65/2015 1C.2
+A/swine/Texas/A02246976/2021    1A.3.3.2
+A/swine/Kansas/A02248188/2021   1B.2.2.2
+A/swine/Minnesota/A02248193/2021        1B.2.1
+A/swine/North_Carolina/A02248187/2021   1A.3.3.3
+```
