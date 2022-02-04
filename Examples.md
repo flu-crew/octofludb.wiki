@@ -245,12 +245,6 @@ The `FILTER` keyword is used to (surprise) filter the rows. In the query above, 
 
 The `UNION` keyword is used to match against alternative patterns. In this example, gisaid stores submission dates as `submission_date` and genbank stores it as `create_date`, so I accept either. A better solution might be to set `create_date` as a sub-property of `submission_date` and vice versa. This would allow either term to be used. Yet another alternative would be to munge `create_date` from genbank to `submission_date` in the Python preprocessing done within the `octofludb` package.
 
-## Routine reports
-
-`octofludb report masterlist` returns a table containing all surveillance data. It is exactly the table that is used by `octoflushow` and is the initial input to the quarterly reports.
-
-`octofludb report monthly 2022 2` will return all surveillance strains for the given year and month (February 2022 in this case). This command is used to gather the input required for monthly WGS selections.
-
 ## Troubleshooting
 
 All data that is uploaded to the database is stored in the `$OCTOFLUDB_HOME/build` folder as a `*.ttl` file. You can grep these files to see where specific info came from. This is a poor substitute for real provenance handling, but I leave the implementation of that as an exercise for the reader.
