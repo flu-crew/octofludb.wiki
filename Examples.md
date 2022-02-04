@@ -1,15 +1,3 @@
-I will introduce `octofludb` with a series of four sets of examples:
-
- * how to write queries to access data in an up-to-date database.
-
- * how to update the database and load custom data.
-
- * how `octofludb` is used in monthly WGS selections, quarterly reports, `octoflushow` data prep, and offlu.
-
- * what can go wrong, how to diagnose problems, and how to fix them.
-
-## Writing queries
-
 I will introduce a series of progressively more complicated queries and explain how they work and the expected output.
 
 ```sparql
