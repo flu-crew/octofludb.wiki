@@ -237,6 +237,14 @@ AGTCTCTACCAAAATGCAAATTCCTATGTTTTTGTGGGGTCACCAAAATACAGCAGGAAGTTCGAGCCAGAAATAGCAAC
 
 I used `smof` here to clean up the FASTA file.
 
+To avoid duplicate sequences, we *aggregate* on the fields `strain` and `seq`. This guarantees that every column has a unique `strain`/`seq` pair. For every other field, some aggregation function must be specified in the SELECT clause. The `GROUP_CONCAT` function concatenates repeated terms. The `MIN` function takes the smallest value (in the case above, this is the earliest date).
+
+This example also introduces the `OPTIONAL` term. As the name suggests, `OPTIONAL` is used to wrap links that may not be defined. It is usually a good idea to wrap anything that could conceivably be missing in `OPTIONAL`. Above, I wrap the global clade. If this is missing for any strain, then I know that I need to add in missing clade information. If I did not wrap it in `OPTIONAL`, the entries with missing global clades would not even appear in the returned FASTA file and I would likely not notice their absence. Silently missing data in this way is one of the main sources of errors in a query.
+
+The `FILTER` keyword is used to (surprise) filter the rows. In the query above, I filter by submission date and host.
+
+The `UNION` keyword is used to match against alternative patterns. In this example, gisaid stores submission dates as `submission_date` and genbank stores it as `create_date`, so I accept either. A better solution might be to set `create_date` as a sub-property of `submission_date` and vice versa. This would allow either term to be used. Yet another alternative would be to munge `create_date` from genbank to `submission_date` in the Python preprocessing done within the `octofludb` package.
+
 ## Routine updates and custom data
 
 `octofludb pull` is the base command for updating the database. It may take most of a day to run the first time, since it must pull all flu data from genbank and classify all the swine data with octoFLU. However, subsequent runs are much faster.
