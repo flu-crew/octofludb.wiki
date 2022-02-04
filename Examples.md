@@ -84,6 +84,22 @@ A/swine/Minnesota/A02246901/2021        1B.2.1  2021-12-07
 A/swine/Minnesota/A02246902/2021        3.2010.1        2021-12-15
 ```
 
+**subproperties**
+
+Example with seqid, genbank_id and epi_id
+
+**transitive**
+
+Example with LocatedIn
+
+**fasta pulls**
+
+**aggregates**
+
+**filter**
+
+**regex**
+
 ## Routine updates and custom data
 
 `octofludb pull` is the base command for updating the database. It may take most of a day to run the first time, since it must pull all flu data from genbank and classify all the swine data with octoFLU. However, subsequent runs are much faster.
@@ -97,3 +113,5 @@ I usually update the database once a month just before handling WGS selections. 
 `octofludb report monthly 2022 2` will return all surveillance strains for the given year and month (February 2022 in this case). This command is used to gather the input required for monthly WGS selections.
 
 ## Troubleshooting
+
+All data that is uploaded to the database is stored in the `$OCTOFLUDB_HOME/build` folder as a `*.ttl` file. You can grep these files to see where specific info came from. This is a poor substitute for real provenance handling, but I leave the implementation of that as an exercise for the reader.
